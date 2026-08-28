@@ -1,0 +1,12 @@
+# LeetCode Arena (Google ADK 2.x + MCP). Python 3.11+ required; 3.12 tested.
+google-adk>=2.7.0,<3
+anthropic[vertex]>=0.40.0  # Claude on Vertex AI Model Garden (ADK LLMRegistry + Claude wrapper)
+openai>=1.30.0             # OpenAI and Ollama (OpenAI-compatible API)
+mcp>=1.2.0
+httpx>=0.27.0
+pandas>=2.0.0
+matplotlib>=3.8.0
+streamlit>=1.30.0
+jupyter>=1.0.0
+ipykernel>=6.0.0
+pytest>=8.0.0

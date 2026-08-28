@@ -1,0 +1,26 @@
+services:
+  # CLI mode: run a single match and exit
+  leetcode-arena:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ../google_account:/app/google_account:ro
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /app/google_account/application_default_credentials.json
+    restart: "no"
+
+  # UI mode: Streamlit dashboard at http://localhost:8501
+  ui:
+    build: .
+    entrypoint: ["streamlit", "run", "ui_arena.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    command: []
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ../google_account:/app/google_account:ro
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /app/google_account/application_default_credentials.json
+    restart: unless-stopped

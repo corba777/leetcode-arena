@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.json
+!requirements.txt
+.git/
+.pytest_cache/
+analysis/arena_plots.ipynb
